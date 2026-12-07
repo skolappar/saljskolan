@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Säljskolan – öva på att övertyga, fråga och klara ett nej</title>
+  <meta name="description" content="Lär dig sälja genom att öva: fråga tydligt, hitta det verkliga behovet, bemöt invändningar, ta ett nej snyggt – och genomskåda fulknepen som används på dig.">
+  <meta name="theme-color" content="#0f5c63">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka">‹ <span id="back-label">Start</span></button>
+      <button class="chip" id="level" type="button" aria-label="Min säljresa"></button>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">♪</button>
+    </header>
+    <div id="view" class="view" tabindex="-1"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
