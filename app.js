@@ -589,6 +589,7 @@ SCREENS.teach = () => {
       <h3>AI i rollspelet</h3>
       <p>Det eleven skriver skickas till en AI-tjänst (via Shipholm) för att få ett svar och sparas inte av appen. Eleven uppmanas att inte skriva namn eller annat om sig själv. Rollspelet kräver internet; allt annat fungerar utan.</p>
       <p><b>Gratis – ingen reklam, inga köp, inget konto.</b> Framsteg sparas bara på enheten.</p>
+      <p><a href="https://www.skolappar.org/app/saljskolan">Mer om appen på Skolappar</a></p>
       <div class="row"><button class="secondary" type="button" id="src">Källor</button></div></div>`);
   on('#src', () => go('sources'));
 };
