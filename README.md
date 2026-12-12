@@ -1,13 +1,40 @@
-# Säljskolan
+# Säljskolan – öva på att övertyga, fråga och klara ett nej
 
-Learn to sell by practising – for ages about 14–18 (åk 8 to gymnasium). Selling here means
-understanding what the other person needs, giving a real reason, asking clearly, taking a no
-gracefully and keeping the relationship. No dirty tricks: pressure tactics appear only as pitfalls
-and in "Genomskåda tricket", where the pupil learns to recognise them and say no.
+Öva på att sälja och övertyga: fråga tydligt, hitta behovet, bemöt invändningar, ta ett nej snyggt – och genomskåda fulknepen som används på dig.
 
-Plain HTML, CSS and JavaScript – no build step, no packages, no server. Serve the folder as it is.
+![Säljskolan – öva på att övertyga, fråga och klara ett nej](https://www.skolappar.org/images/33894a536083fc57753c8f4d6ae19bf9.png)
+
+**Spela:** https://saljskolan.skolappar.org · **På Skolappar:** [skolappar.org/app/saljskolan](https://www.skolappar.org/app/saljskolan) · öppen källkod (MIT)
+
+## Om appen
+
+Säljskolan tränar något alla gör: att få någon att säga ja – till nya skridskor, en sovövernattning, ett sommarjobb eller en majblomma vid dörren. Eleven går korta lektioner, väljer väg genom tio samtal där varje val får en kommentar och en namngiven teknik, bygger svar på invändningar i ett kortspel och säljer fika till tio personer på Torgdagen – där de flesta säger nej. I rollspelet övar eleven fritt med en AI som spelar förälder, kund eller chef. Inga fulknep lärs ut: falsk brådska, tjat och bluff finns bara som fallgropar och i delen Genomskåda tricket, där eleven lär sig känna igen tryck och säga nej. Idéerna bygger på kända böcker om försäljning och påverkan, med källor i appen. Gratis – ingen reklam, inga köp.
+
+## Läroplanen
+
+Säljskolan följer Lgr22 och tränar det här centrala innehållet:
+
+- **Hem- och konsumentkunskap, åk 7–9 – Privatekonomi och konsumtion:** Att handla på kredit, teckna abonnemang samt låna och spara pengar. (HKK.7-9.2.2)
+- **Hem- och konsumentkunskap, åk 7–9 – Privatekonomi och konsumtion:** Skillnaden mellan saklig konsumentinformation och annan påverkan på konsumtionsval. Reklam i olika former, även dolda reklambudskap. (HKK.7-9.2.3)
+- **Svenska, åk 7–9 – Tala, lyssna och samtala:** Olika former av samtal. Att delta aktivt, uttrycka känslor, tankar och kunskaper, lyssna, ställa frågor och föra resonemang, samt formulera och bemöta argument. (SV.7-9.2.1)
+- **Svenska, åk 7–9 – Språkbruk:** Skillnader i språkanvändning beroende på syfte, mottagare och sammanhang. Språkets betydelse för att utöva inflytande. (SV.7-9.4.3)
+
+## Om Skolappar
+
+Säljskolan är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Säljskolan körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
+
+Det finns också en `Dockerfile` för att köra appen i en container.
 
 ## Parts
+
 - **Grunderna** – 8 short lessons (cards + one exercise each: choose, sort or order).
 - **Situationer** – 10 branching conversations (5 choices each, three endings), every choice with
   feedback naming the technique and its origin.
@@ -23,6 +50,7 @@ Plain HTML, CSS and JavaScript – no build step, no packages, no server. Serve 
 Content is in `content.js`, the engine in `app.js`.
 
 ## AI
+
 The role-play calls `POST https://api.shipholm.com/ai/saljskolan` (Shipholm web AI; it only answers the
 published app's own origins). The page cannot send a system message, so the role brief travels in the
 first user turn; history is trimmed to the platform's limits (12 messages, 4000 characters). 429/402
@@ -31,14 +59,19 @@ The microphone loads `https://api.shipholm.com/talk.js` only when tapped; typing
 Suggested owner instruction for `enable_web_ai`: "Du spelar en person i ett rollspel för tonåringar som
 övar att övertyga. Svara kort på svenska, håll dig i rollen, fråga aldrig efter personuppgifter."
 
-## Curriculum (Lgr22) – `curriculum.json`
-- SV.7-9.2.1 – Olika former av samtal … lyssna, ställa frågor och föra resonemang, samt formulera och bemöta argument.
-- SV.7-9.4.3 – Skillnader i språkanvändning beroende på syfte, mottagare och sammanhang. Språkets betydelse för att utöva inflytande.
-- HKK.7-9.2.3 – Skillnaden mellan saklig konsumentinformation och annan påverkan på konsumtionsval.
-- HKK.7-9.2.2 – Att handla på kredit, teckna abonnemang samt låna och spara pengar.
-
 ## Sources
+
 Ideas are paraphrased in our own words; nothing is quoted. Jeb Blount, *Objections* (2018), *Inked*
 (2020), *Fanatical Prospecting* (2015), all Wiley; Robert Cialdini, *Influence* (1984); Chris Voss & Tahl
 Raz, *Never Split the Difference* (2016); Dale Carnegie, *How to Win Friends and Influence People*
 (1936); Langer, Blank & Chanowitz (1978); Freedman & Fraser (1966). See the Källor page.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
