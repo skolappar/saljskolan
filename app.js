@@ -463,7 +463,7 @@ SCREENS.rp = (i) => {
       if (!window.ShipholmTalk) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = TALK_JS; s.onload = ok; s.onerror = no; document.head.append(s); });
       if (!rec) { rec = await window.ShipholmTalk.start({ maxSeconds: 20 }); $('mic').textContent = '■ Klar'; return; }
       $('mic').textContent = '🎤 Prata'; busy = true; const wait = bubble('Säljskolan', 'Lyssnar …', 'sys');
-      const r = await rec.ask({ messages: rpMessages(R, hist, 2900, 10), voice: 'nst' }); rec = null; wait.remove(); busy = false;
+      const r = await rec.ask({ messages: rpMessages(R, hist, 2900, 10), voice: 'omni' }); rec = null; wait.remove(); busy = false;
       if (r.silent || !r.heard) return bubble('Säljskolan', 'Jag hörde inget – prova igen, eller skriv.', 'sys');
       hist.push({ me: true, text: r.heard }, { me: false, text: r.text }); bubble('Du', r.heard, 'me'); bubble(R.role[0].toUpperCase() + R.role.slice(1), r.text);
       turns++; update(); if (r.audio && P.sound) r.audio.play?.().catch(() => {});
